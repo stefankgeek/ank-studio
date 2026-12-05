@@ -1,0 +1,246 @@
+<header>
+<h1>Studio Agnes Intégral</h1>
+<p class="subtitle">Tous les outils réunis — JT, films, photos → styles, photos → vidéo, mangas & BD, labo — et les 1300 idées prêtes à lancer</p>
+</header>
+
+<div class="panel" id="api-panel">
+<label class="label" style="display:block;font-size:.72rem;color:var(--dim);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.15em;font-weight:600;">Clés API Agnes — une par ligne (chaque clé = un worker vidéo en parallèle)</label>
+<textarea id="api-keys-input" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx&#10;sk-yyyyyyyyyyyyyyyyyyyyyyyy" rows="2" spellcheck="false" autocomplete="off"></textarea>
+<button type="button" class="btn" id="api-save-btn">Enregistrer les clés</button>
+<div class="status" id="api-status-line"><span class="dot"></span><span id="api-status-text">Aucune clé API enregistrée</span></div>
+<div class="keys-list" id="api-keys-status"></div>
+<div class="hint">Clés gratuites sur <a href="https://platform.agnes-ai.com" target="_blank" rel="noopener">platform.agnes-ai.com</a> → Settings → API Keys. Les clés restent dans ce navigateur et ne sont jamais exportées.</div>
+<div class="opt-line">
+<label><input type="checkbox" id="wake-toggle" checked> Garder l'écran allumé pendant une production</label>
+<label><input type="checkbox" id="voice-toggle" checked> Voix off française au lecteur</label>
+</div>
+</div>
+
+<nav class="tabs" id="tabs" role="tablist">
+<button type="button" role="tab" data-mode="catalogue" class="active">📚 Catalogue 1300</button>
+<button type="button" role="tab" data-mode="jt">📺 JT & magazines</button>
+<button type="button" role="tab" data-mode="film">🎬 Films & séries</button>
+<button type="button" role="tab" data-mode="photostyle">🖼️ Photo → Styles</button>
+<button type="button" role="tab" data-mode="photovideo">🎞️ Photo → Vidéo</button>
+<button type="button" role="tab" data-mode="manga">📖 Manga · BD · Storyboard</button>
+<button type="button" role="tab" data-mode="labo">🔧 Labo</button>
+<button type="button" role="tab" data-mode="inventaire">🗂️ Inventaire</button>
+</nav>
+
+<div class="item-banner hidden" id="item-banner"></div>
+
+<div class="launcher-row run-row">
+<button type="button" class="btn btn-stop" id="stop-btn">⏹ Arrêter la production en cours</button>
+</div>
+
+<!-- ═════════ CATALOGUE ═════════ -->
+<section class="mode" id="mode-catalogue">
+<div class="panel">
+<div class="grid3">
+<input type="text" id="cat-search" placeholder="Rechercher : numéro, mot-clé (ex. 861, kung fu, Ghibli, cours, TikTok)…" aria-label="Rechercher dans le catalogue">
+<select id="cat-mode" aria-label="Filtrer par mode"><option value="">Tous les modes</option><option value="jt">📺 JT & magazines</option><option value="film">🎬 Films & séries</option><option value="photostyle">🖼️ Photo → Styles</option><option value="photovideo">🎞️ Photo → Vidéo</option><option value="manga">📖 Manga · BD</option><option value="labo">🔧 Labo</option></select>
+<select id="cat-range" aria-label="Filtrer par plage"><option value="">Toutes les plages</option><option value="1-40">1–40 · Styles de base</option><option value="41-300">41–300 · Mouvements & effets</option><option value="301-360">301–360 · Testé par les utilisateurs</option><option value="361-460">361–460 · Chœur, débats, pipelines</option><option value="461-860">461–860 · JT, films, TikTok, mangas, cours</option><option value="861-1300">861–1300 · Dernière liste</option></select>
+</div>
+<div class="hint" id="cat-count"></div>
+</div>
+<div id="cat-list" class="cat-list"></div>
+</section>
+
+<!-- ═════════ JT ═════════ -->
+<section class="mode hidden" id="mode-jt">
+<div class="panel">
+<div class="grid2">
+<div><label class="field-label" for="jt-source">Source des sujets</label>
+<select id="jt-source"><option value="search">Recherche Google News (sujet libre)</option><option value="rubric">Rubrique Google News</option><option value="parties">Multi-partis (un sujet par parti)</option><option value="theme">Thème libre écrit par l'IA (cours, TikTok, magazine…)</option></select></div>
+<div id="jt-topic-wrap"><label class="field-label" for="jt-topic">Sujet / thème</label><input type="text" id="jt-topic" placeholder="ex : climat, La France insoumise, cours de chimie…"></div>
+<div id="jt-rubric-wrap" class="hidden"><label class="field-label" for="jt-rubric">Rubrique</label><select id="jt-rubric"></select></div>
+</div>
+<div id="jt-parties-wrap" class="hidden"><label class="field-label" for="jt-parties">Partis (un par ligne : Nom | recherche Google News)</label>
+<textarea id="jt-parties" rows="6">La France insoumise | "La France insoumise"
+Rassemblement national | "Rassemblement national"
+Renaissance | Renaissance parti Attal
+Les Républicains | "Les Républicains"
+Parti socialiste | "Parti socialiste"
+Les Écologistes | "Les Écologistes" parti</textarea>
+<div class="neutral-note">⚖️ Mode multi-partis : même format et même durée pour chaque parti, reformulation neutre, aucun logo ni visage de responsable réel.</div></div>
+<div class="grid3">
+<div><label class="field-label" for="jt-count">Nombre de sujets</label><select id="jt-count"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option></select></div>
+<div><label class="field-label" for="jt-cast">Personnages</label><select id="jt-cast"></select></div>
+<div><label class="field-label" for="jt-species">Espèce / variante</label><input type="text" id="jt-species" value="chatons" placeholder="chatons, chiots, capybaras, dragons…"></div>
+<div><label class="field-label" for="jt-style">Style réalisateur / artiste</label><select id="jt-style"></select></div>
+<div><label class="field-label" for="jt-palette">Palette</label><select id="jt-palette"></select></div>
+<div><label class="field-label" for="jt-duration">Durée par séquence</label><select id="jt-duration"><option value="5">5 s</option><option value="8" selected>8 s</option><option value="10">10 s</option></select></div>
+<div><label class="field-label" for="jt-ratio">Format</label><select id="jt-ratio"><option value="9:16">9:16 vertical (TikTok)</option><option value="16:9">16:9 horizontal</option></select></div>
+<div><label class="field-label" for="jt-tone">Ton</label><select id="jt-tone"><option value="neutre">Neutre, journalistique</option><option value="humour">Humour pince-sans-rire</option><option value="pedago">Pédagogique (cours)</option><option value="dramatique">Dramatique</option></select></div>
+</div>
+<div class="opt-line"><label><input type="checkbox" id="jt-chorus"> Ajouter le Chœur (un commentaire « dans l'esprit » d'un auteur après chaque sujet)</label></div>
+<div id="jt-chorus-authors" class="chips hidden"></div>
+<div class="opt-line"><label><input type="checkbox" id="jt-auto"> Mode automatique (sans pause de validation)</label><label><input type="checkbox" id="jt-animate-chorus"> Animer aussi le Chœur en vidéo</label></div>
+<button type="button" class="btn btn-primary run-btn" id="jt-run">▶ Lancer le JT</button>
+</div>
+<div class="section hidden open" id="jt-sec-pick"><div class="section-header" data-toggle="jt-sec-pick"><span class="section-title">📰 1 · Choix des sujets <span class="badge" id="jt-pick-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div id="jt-pick"></div><div class="wait-box hidden" id="jt-wait-pick"><button type="button" class="btn btn-primary btn-mid" id="jt-ok-pick">✓ Valider et écrire le scénario</button></div></div></div></div>
+<div class="section hidden open" id="jt-sec-script"><div class="section-header" data-toggle="jt-sec-script"><span class="section-title">📜 2 · Scénario <span class="badge" id="jt-script-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="script-view" id="jt-script"></div></div></div></div>
+<div class="section hidden open" id="jt-sec-img"><div class="section-header" data-toggle="jt-sec-img"><span class="section-title">🎨 3 · Images clés <span class="badge" id="jt-img-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="videos-grid" id="jt-img"></div><div class="wait-box hidden" id="jt-wait-img"><button type="button" class="btn btn-primary btn-mid" id="jt-ok-img">🎬 Lancer les vidéos des images gardées</button></div></div></div></div>
+<div class="section hidden open" id="jt-sec-vid"><div class="section-header" data-toggle="jt-sec-vid"><span class="section-title">🎞️ 4 · Vidéos <span class="badge" id="jt-vid-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="videos-grid" id="jt-vid"></div></div></div></div>
+<div class="section hidden open" id="jt-sec-play"><div class="section-header" data-toggle="jt-sec-play"><span class="section-title">▶ 5 · Diffusion & exports</span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="player-row"><button type="button" class="btn play-btn" id="jt-play">▶ Diffuser le JT</button><button type="button" class="btn" id="jt-srt">⬇ Sous-titres SRT</button><button type="button" class="btn" id="jt-json">⬇ Projet JSON</button><button type="button" class="btn" id="jt-prompts">⬇ Prompts (Google Flow)</button></div></div></div></div>
+</section>
+
+<!-- ═════════ FILM ═════════ -->
+<section class="mode hidden" id="mode-film">
+<div class="panel">
+<label class="field-label" for="film-idea">Idée du film (une phrase suffit)</label>
+<textarea id="film-idea" rows="3" placeholder="ex : Un chaton détective enquête sur la disparition des réverbères de Paris…"></textarea>
+<div class="chips" id="film-themes"></div>
+<div class="grid3">
+<div><label class="field-label" for="film-genre">Genre</label><select id="film-genre"></select></div>
+<div><label class="field-label" for="film-tone">Ton</label><select id="film-tone"></select></div>
+<div><label class="field-label" for="film-structure">Structure</label><select id="film-structure"></select></div>
+<div><label class="field-label" for="film-style">Style principal</label><select id="film-style"></select></div>
+<div><label class="field-label" for="film-style2">Fusion avec (combinaison folle)</label><select id="film-style2"></select></div>
+<div><label class="field-label" for="film-combo">… ou combo prête</label><select id="film-combo"></select></div>
+<div><label class="field-label" for="film-cast">Personnages</label><select id="film-cast"></select></div>
+<div><label class="field-label" for="film-species">Espèce / variante</label><input type="text" id="film-species" value="chatons"></div>
+<div><label class="field-label" for="film-palette">Palette</label><select id="film-palette"></select></div>
+<div><label class="field-label" for="film-scenes">Nombre de scènes</label><select id="film-scenes"><option>3</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></div>
+<div><label class="field-label" for="film-duration">Durée par scène</label><select id="film-duration"><option value="5">5 s</option><option value="8" selected>8 s</option><option value="10">10 s</option></select></div>
+<div><label class="field-label" for="film-ratio">Format</label><select id="film-ratio"><option value="9:16">9:16 vertical</option><option value="16:9">16:9 cinéma</option></select></div>
+<div><label class="field-label" for="film-intensity">Intensité du mouvement</label><select id="film-intensity"><option value="subtle">Subtile</option><option value="moderate" selected>Modérée</option><option value="strong">Forte</option></select></div>
+</div>
+<label class="field-label">Photos de référence (personnage principal, décor) — facultatif</label>
+<div id="film-photos"></div>
+<div class="opt-line"><label><input type="checkbox" id="film-chain" checked> Enchaînement keyframe (la fin d'une scène = début de la suivante)</label><label><input type="checkbox" id="film-auto"> Mode automatique</label></div>
+<button type="button" class="btn btn-primary run-btn" id="film-run">▶ Écrire et tourner le film</button>
+</div>
+<div class="section hidden open" id="film-sec-script"><div class="section-header" data-toggle="film-sec-script"><span class="section-title">📜 Scénario <span class="badge" id="film-script-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="script-view" id="film-script"></div></div></div></div>
+<div class="section hidden open" id="film-sec-chars"><div class="section-header" data-toggle="film-sec-chars"><span class="section-title">🎭 Personnages (fiches de référence)</span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="videos-grid" id="film-chars"></div></div></div></div>
+<div class="section hidden open" id="film-sec-img"><div class="section-header" data-toggle="film-sec-img"><span class="section-title">🎨 Images clés des scènes <span class="badge" id="film-img-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="videos-grid" id="film-img"></div><div class="wait-box hidden" id="film-wait-img"><button type="button" class="btn btn-primary btn-mid" id="film-ok-img">🎬 Tourner les vidéos des images gardées</button></div></div></div></div>
+<div class="section hidden open" id="film-sec-vid"><div class="section-header" data-toggle="film-sec-vid"><span class="section-title">🎞️ Scènes vidéo <span class="badge" id="film-vid-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="videos-grid" id="film-vid"></div></div></div></div>
+<div class="section hidden open" id="film-sec-play"><div class="section-header" data-toggle="film-sec-play"><span class="section-title">▶ Projection & exports</span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="player-row"><button type="button" class="btn play-btn" id="film-play">▶ Projeter le film</button><button type="button" class="btn" id="film-srt">⬇ Sous-titres SRT</button><button type="button" class="btn" id="film-json">⬇ Projet JSON</button><button type="button" class="btn" id="film-prompts">⬇ Prompts (Google Flow)</button></div></div></div></div>
+</section>
+
+<!-- ═════════ PHOTO → STYLES ═════════ -->
+<section class="mode hidden" id="mode-photostyle">
+<div class="panel">
+<label class="field-label">1 · Vos photos (personne, objet, lieu)</label>
+<div id="ps-photos"></div>
+<div class="hint">Utilisez des photos dont vous avez les droits. Pas de photo d'une personne réelle sans son accord.</div>
+<label class="field-label" style="margin-top:.8rem">2 · Styles à appliquer</label>
+<div class="grid3">
+<input type="text" id="ps-style-search" placeholder="Chercher un style (Ghibli, Moebius, Kubrick, aquarelle…)" aria-label="Chercher un style">
+<select id="ps-style-group" aria-label="Groupe de styles"></select>
+<button type="button" class="btn" id="ps-random">🎲 6 styles au hasard</button>
+</div>
+<div class="style-pick" id="ps-style-list"></div>
+<div class="chips" id="ps-selected"></div>
+<label class="field-label" style="margin-top:.6rem">… ou le style d'une image de référence (analysée, jamais envoyée au modèle de transformation)</label>
+<div id="ps-ref"></div>
+<div class="grid3" style="margin-top:.6rem">
+<div><label class="field-label" for="ps-universe">Fidélité</label><select id="ps-universe"></select></div>
+<div><label class="field-label" for="ps-variants">Variantes par style</label><select id="ps-variants"><option>1</option><option selected>2</option><option>3</option></select></div>
+<div><label class="field-label" for="ps-ratio">Format</label><select id="ps-ratio"><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="3:4">3:4</option><option value="16:9">16:9</option></select></div>
+</div>
+<div class="opt-line"><label><input type="checkbox" id="ps-mod-pose"> Pose au hasard</label><label><input type="checkbox" id="ps-mod-place"> Lieu au hasard</label><label><input type="checkbox" id="ps-mod-outfit"> Tenue au hasard</label><label><input type="checkbox" id="ps-mod-hat"> Chapeau au hasard</label><label><input type="checkbox" id="ps-mod-harmony"> Harmonie de couleurs</label><label><input type="checkbox" id="ps-describe" checked> Analyser le sujet (meilleure ressemblance)</label></div>
+<label class="field-label" for="ps-extra">Consigne en plus (facultatif)</label>
+<input type="text" id="ps-extra" placeholder="ex : affiche de film avec titre en bas, ambiance hivernale…">
+<button type="button" class="btn btn-primary run-btn" id="ps-run">▶ Générer les images</button>
+</div>
+<div class="section hidden open" id="ps-sec-res"><div class="section-header" data-toggle="ps-sec-res"><span class="section-title">🖼️ Résultats <span class="badge" id="ps-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="videos-grid" id="ps-grid"></div><div class="player-row" style="margin-top:.8rem"><button type="button" class="btn" id="ps-to-video">🎞️ Animer la sélection (→ Photo → Vidéo)</button><button type="button" class="btn" id="ps-slideshow">▶ Diaporama</button><button type="button" class="btn" id="ps-prompts">⬇ Prompts (Google Flow)</button><button type="button" class="btn" id="ps-json">⬇ Projet JSON</button></div></div></div></div>
+</section>
+
+<!-- ═════════ PHOTO → VIDÉO ═════════ -->
+<section class="mode hidden" id="mode-photovideo">
+<div class="panel">
+<label class="field-label">1 · Photos à animer</label>
+<div id="pv-photos"></div>
+<label class="field-label" style="margin-top:.8rem" for="pv-preset">2 · Mouvement / effet</label>
+<div class="grid2"><input type="text" id="pv-preset-search" placeholder="Chercher un effet : kung fu, drone, neige, glitch, danse…" aria-label="Chercher un effet"><select id="pv-preset"></select></div>
+<textarea id="pv-prompt" rows="3" placeholder="Décrivez le mouvement (rempli automatiquement par l'effet choisi, modifiable)"></textarea>
+<div class="grid3">
+<div><label class="field-label" for="pv-style">Styliser avant d'animer</label><select id="pv-style"></select></div>
+<div><label class="field-label" for="pv-camera">Caméra</label><select id="pv-camera"></select></div>
+<div><label class="field-label" for="pv-light">Lumière</label><select id="pv-light"></select></div>
+<div><label class="field-label" for="pv-intensity">Intensité</label><select id="pv-intensity"><option value="subtle">Subtile</option><option value="moderate" selected>Modérée</option><option value="strong">Forte</option></select></div>
+<div><label class="field-label" for="pv-duration">Durée par vidéo</label><select id="pv-duration"><option value="5" selected>5 s</option><option value="8">8 s</option><option value="10">10 s</option></select></div>
+<div><label class="field-label" for="pv-ratio">Format</label><select id="pv-ratio"><option value="9:16">9:16</option><option value="16:9">16:9</option></select></div>
+</div>
+<div class="grid2">
+<div><label class="field-label" for="pv-narration">Narration</label><select id="pv-narration"><option value="none">Aucune</option><option value="ai">Une phrase par photo écrite par l'IA</option><option value="chorus">Le Chœur commente chaque photo</option></select></div>
+<div><label class="field-label" for="pv-theme">Thème de la narration</label><input type="text" id="pv-theme" placeholder="ex : anniversaire de Léa, visite de l'appartement, cours d'histoire…"></div>
+</div>
+<div class="opt-line"><label><input type="checkbox" id="pv-morph"> Transitions morphing (chaque vidéo finit sur la photo suivante)</label></div>
+<button type="button" class="btn btn-primary run-btn" id="pv-run">▶ Animer les photos</button>
+</div>
+<div class="section hidden open" id="pv-sec-res"><div class="section-header" data-toggle="pv-sec-res"><span class="section-title">🎞️ Vidéos <span class="badge" id="pv-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="videos-grid" id="pv-grid"></div><div class="player-row" style="margin-top:.8rem"><button type="button" class="btn play-btn" id="pv-play">▶ Diffuser</button><button type="button" class="btn" id="pv-srt">⬇ Sous-titres SRT</button><button type="button" class="btn" id="pv-json">⬇ Projet JSON</button></div></div></div></div>
+</section>
+
+<!-- ═════════ MANGA / BD / STORYBOARD ═════════ -->
+<section class="mode hidden" id="mode-manga">
+<div class="panel">
+<label class="field-label" for="mg-idea">Histoire</label>
+<textarea id="mg-idea" rows="3" placeholder="ex : Un jeune moine chaton doit livrer une lettre à travers une ville cyberpunk…"></textarea>
+<div class="grid3">
+<div><label class="field-label" for="mg-format">Format</label><select id="mg-format"></select></div>
+<div><label class="field-label" for="mg-style">Style graphique</label><select id="mg-style"></select></div>
+<div><label class="field-label" for="mg-panels">Nombre de cases</label><select id="mg-panels"><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option></select></div>
+<div><label class="field-label" for="mg-cast">Personnages</label><select id="mg-cast"></select></div>
+<div><label class="field-label" for="mg-species">Espèce / variante</label><input type="text" id="mg-species" value="chatons"></div>
+<div><label class="field-label" for="mg-lang">Bulles</label><select id="mg-lang"><option value="fr">Français</option><option value="none">Sans texte (muet)</option></select></div>
+</div>
+<label class="field-label">Photo du personnage (facultatif)</label>
+<div id="mg-photos"></div>
+<button type="button" class="btn btn-primary run-btn" id="mg-run">▶ Dessiner la planche</button>
+</div>
+<div class="section hidden open" id="mg-sec-res"><div class="section-header" data-toggle="mg-sec-res"><span class="section-title">📖 Planche <span class="badge" id="mg-badge">—</span></span><span class="chevron">▼</span></div><div class="section-body"><div class="section-content"><div class="planche" id="mg-planche"></div><div class="player-row" style="margin-top:.8rem"><button type="button" class="btn" id="mg-print">🖨️ Imprimer / PDF</button><button type="button" class="btn" id="mg-animate">🎞️ Animer les cases</button><button type="button" class="btn" id="mg-prompts">⬇ Prompts (Google Flow)</button><button type="button" class="btn" id="mg-json">⬇ Projet JSON</button></div><div class="videos-grid" id="mg-vid"></div></div></div></div>
+</section>
+
+<!-- ═════════ LABO ═════════ -->
+<section class="mode hidden" id="mode-labo">
+<nav class="subtabs" id="labo-tabs">
+<button type="button" data-t="keys" class="active">🔑 Clés & modèles</button>
+<button type="button" data-t="parser">🧩 Parser JSON</button>
+<button type="button" data-t="styles">🎨 Styles</button>
+<button type="button" data-t="palettes">🌈 Palettes & combos</button>
+<button type="button" data-t="prompts">✍️ Prompts</button>
+<button type="button" data-t="media">🗃️ Médias</button>
+<button type="button" data-t="bench">📊 Mesures</button>
+<button type="button" data-t="project">💾 Projet</button>
+</nav>
+<div class="panel labo-pane" id="labo-keys"><p class="hint" style="margin-top:0">Teste chaque clé sur <code>/v1/models</code> et liste les modèles disponibles (texte, image, vidéo).</p><button type="button" class="btn" id="labo-test-keys">▶ Tester toutes les clés</button><div class="journal-view" id="labo-keys-out">—</div></div>
+<div class="panel labo-pane hidden" id="labo-parser"><p class="hint" style="margin-top:0">Collez une réponse d'IA cassée (clés sans guillemets, virgules manquantes, texte autour…) : le parser des codes sources la répare.</p><textarea id="labo-parser-in" rows="6">Voici le JSON : {title: "Mon film", scenes: [{n: 1, text: "Ouverture"} {n: 2, text: 'Fin',}]}</textarea><button type="button" class="btn" id="labo-parser-go">🧩 Réparer</button><pre class="journal-view" id="labo-parser-out">—</pre></div>
+<div class="panel labo-pane hidden" id="labo-styles"><input type="text" id="labo-style-search" placeholder="Chercher dans les styles…"><div class="hint" id="labo-style-count"></div><div class="journal-view" id="labo-style-out" style="max-height:520px"></div></div>
+<div class="panel labo-pane hidden" id="labo-palettes"><button type="button" class="btn" id="labo-combo">🎲 Tirer une combinaison folle</button><div class="journal-view" id="labo-combo-out">—</div><div id="labo-pal-out" class="pal-grid"></div></div>
+<div class="panel labo-pane hidden" id="labo-prompts"><p class="hint" style="margin-top:0">Les derniers prompts envoyés (texte, image, vidéo) — copiables pour Google Flow ou un autre générateur.</p><div class="journal-view" id="labo-prompts-out" style="max-height:520px">—</div></div>
+<div class="panel labo-pane hidden" id="labo-media"><div class="player-row"><button type="button" class="btn" id="labo-media-txt">⬇ Liste des URLs (.txt)</button><button type="button" class="btn" id="labo-media-json">⬇ Journal (.json)</button></div><div class="journal-view" id="labo-media-out" style="max-height:520px">—</div></div>
+<div class="panel labo-pane hidden" id="labo-bench"><div class="journal-view" id="labo-bench-out">—</div></div>
+<div class="panel labo-pane hidden" id="labo-project"><p class="hint" style="margin-top:0">Dernier projet sauvegardé automatiquement dans ce navigateur (sans les clés).</p><div class="player-row"><button type="button" class="btn" id="labo-proj-dl">⬇ Télécharger le dernier projet</button><label class="btn" style="text-align:center">⬆ Ouvrir un projet JSON<input type="file" id="labo-proj-up" accept="application/json" hidden></label><button type="button" class="btn" id="labo-proj-clear">🗑️ Effacer les données locales (hors clés)</button></div><div class="journal-view" id="labo-proj-out">—</div></div>
+</section>
+
+<!-- ═════════ INVENTAIRE ═════════ -->
+<section class="mode hidden" id="mode-inventaire">
+<div class="panel"><div id="inv-summary"></div></div>
+<div id="inv-list"></div>
+</section>
+
+<div class="status-bar" id="status-bar"><div class="spinner"></div><span id="status-text">Préparation…</span></div>
+<div class="toast" id="toast"><span id="toast-icon">✓</span><span id="toast-text">Message</span></div>
+
+<div class="debug-panel" id="debug-panel">
+<div class="debug-header" id="debug-header">
+<div class="debug-tabs">
+<button type="button" class="debug-tab active" data-tab="journal" id="tab-journal">📻 Journal</button>
+<button type="button" class="debug-tab" data-tab="tech" id="tab-tech">🖥️ Technique</button>
+</div>
+<div class="debug-actions">
+<button type="button" id="debug-copy-btn">Copier</button>
+<button type="button" id="debug-clear-btn">Effacer</button>
+<button type="button" id="debug-collapse-btn">−</button>
+</div>
+</div>
+<div class="debug-body journal-body" id="journal-body"></div>
+<div class="debug-body hidden" id="tech-body"></div>
+</div>
+
+<div class="player-overlay" id="player-overlay">
+<canvas id="player-canvas"></canvas>
+<div class="player-hint" id="player-hint-overlay">Échap ou clic pour quitter</div>
+</div>
