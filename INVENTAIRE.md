@@ -42,7 +42,7 @@
 | Kata Studio — Cinéma Généré | 4 | agnes-2.5-flash, agnes-image-2.1-flash, agnes-video-v2.0 | Intégré dans le mode « Films & séries » | Utilisait agnes-video-v2.0 (supprimé le 10/10/2026) → remplacé par agnes-video-2.5-flash dans le studio. |
 | Kata Studio — Hyperreal Photo Lab | 1 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
 | Kata Studio — Multi-Style Photo Transformer | 1 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
-| Laurent - Vidéo Interactive | 1 | — | Non intégré (outil d'un autre domaine) | Fond vidéo interactif pour site : outil à part. |
+| Vidéo Interactive | 1 | — | Non intégré (outil d'un autre domaine) | Fond vidéo interactif pour site : outil à part. |
 | Moebius Film Generator — 100 Images | 2 | agnes-2.5-flash, agnes-image-2.5-flash | Intégré dans le mode « Photo → Styles » |  |
 | Moebius Film Library — Bibliothèque narrative | 1 | agnes-2.5-flash, agnes-image-2.5-flash | Intégré dans le mode « Photo → Styles » |  |
 | Moebius Film Library — v5 | 1 | agnes-2.5-flash, agnes-image-2.5-flash | Intégré dans le mode « Photo → Styles » |  |
@@ -82,6 +82,6 @@
 | Visual.Studio — Monetize Lab v3.1 | 1 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
 | Visual.Studio — Multi-Style Lab v2 | 1 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
 | Visual.Studio — Wes Anderson Lab | 1 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
-| Voanh Pressbook Créatif | 1 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
-| Voanh Pressbook Créatif Auto-Évolutif | 3 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
-| Voanh Top Model Pressbook | 2 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
+| Pressbook Créatif | 1 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
+| Pressbook Créatif Auto-Évolutif | 3 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |
+| Top Model Pressbook | 2 | agnes-2.5-flash, agnes-image-2.1-flash | Intégré dans le mode « Photo → Styles » |  |

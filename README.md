@@ -4,7 +4,7 @@ Un studio de création vidéo par intelligence artificielle **dans une seule pag
 
 Tout fonctionne avec l'API gratuite **[Agnes AI](https://platform.agnes-ai.com)** (texte, image, vidéo). Aucune installation : on ouvre `index.html` dans Chrome, on colle ses clés API, et c'est parti.
 
-> **Version** 1.0 — décembre 2026 · Basé sur les codes de **Laurent vo anh** (voir [Crédits](#crédits)).
+> **Version** 1.0 — décembre 2026.
 
 ---
 
@@ -242,10 +242,9 @@ python3 assembler.py
 
 ## Crédits
 
-- **Codes d'origine et concept** : **Laurent vo anh** — [github.com/laurentvoanhofficiel-jpg](https://github.com/laurentvoanhofficiel-jpg). Les outils Cinéma Studio, NewsReel Studio, VISUAL.JOURNAL, Kata Studio, CINÉ-GENESIS, Style Forge, Forge Engine, Visual.Studio Labs, Egon Schiele / Moebius Labs, MoneyPrinterTurbo · Agnes et les autres dépôts sont la base de ce studio. Republié avec son accord.
-- **Corrections des codes** : dépôt « Correction de tous les codes de Laurent vo anh par l'intelligence artificielle Maia ».
+- **Codes d'origine** : outils Agnes AI (Cinéma Studio, NewsReel Studio, VISUAL.JOURNAL, Kata Studio, CINÉ-GENESIS, Style Forge, Forge Engine, Visual.Studio Labs, Egon Schiele / Moebius Labs, MoneyPrinterTurbo · Agnes…), réunis et corrigés dans ce studio.
 - **Listes d'idées n°1 à 1300** : conversations de conception avec DeepSeek.
 - **Assemblage du studio intégral** : Claude (Anthropic), décembre 2026.
 - **API** : [Agnes AI](https://platform.agnes-ai.com).
 
-Licence : à définir avec l'auteur des codes d'origine. En attendant, merci de citer les crédits ci-dessus en cas de réutilisation.
+Licence : à définir.
