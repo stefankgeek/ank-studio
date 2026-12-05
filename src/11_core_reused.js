@@ -648,7 +648,7 @@ async function createVideoTask(prompt, imageUrl, keyObj, opts){
     seconds:String(opts.seconds||8),
     mode:'keyframe',
     size:VIDEO_SIZE,
-    aspect_ratio:opts.ratio||VIDEO_RATIO,
+    // Pas d'aspect_ratio en mode keyframe : Agnes le refuse (HTTP 400), le format suit l'image de départ
     first_frame:imageUrl,
     last_frame:opts.lastFrame||imageUrl
   };
